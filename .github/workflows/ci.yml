@@ -41,7 +41,7 @@ jobs:
         run: dotnet test --no-build --configuration Release
 
       - name: Guardar paquete del plugin
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: paquete-plugin
           path: src/**/bin/Release/*.nupkg
