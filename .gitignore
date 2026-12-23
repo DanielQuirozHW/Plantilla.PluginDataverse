@@ -1,0 +1,14 @@
+# Compilación
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+.vs/
+.idea/
+
+# Nunca commitear claves ni credenciales
+*.pfx
+*.snk
+*.publishsettings
+.env

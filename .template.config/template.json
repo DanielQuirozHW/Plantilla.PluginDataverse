@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Humanware",
+  "classifications": [
+    "Dataverse",
+    "Dynamics 365",
+    "Plugin"
+  ],
+  "identity": "Humanware.Plantilla.PluginDataverse",
+  "name": "Humanware - Plugin de Dataverse (plugin package)",
+  "description": "Plugins de Dataverse en .NET Framework con PluginBase, ejemplos sync/async, envío a Service Bus y paquete de plugin (NuGet) listo para registrar.",
+  "shortName": "hw-plugin",
+  "sourceName": "Plantilla.PluginDataverse",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "symbols": {
+    "Framework": {
+      "type": "parameter",
+      "description": ".NET Framework del plugin. Dataverse admite de 4.6.2 a 4.8.",
+      "datatype": "choice",
+      "choices": [
+        {
+          "choice": "net48",
+          "description": ".NET Framework 4.8 (recomendado)"
+        },
+        {
+          "choice": "net462",
+          "description": ".NET Framework 4.6.2 (compatibilidad máxima)"
+        }
+      ],
+      "defaultValue": "net48"
+    },
+    "Prefijo": {
+      "type": "parameter",
+      "description": "Prefijo del publicador de la solución, sin guion bajo. Se usa en los nombres de las variables de entorno (ej.: hw_ServiceEndpointId).",
+      "datatype": "text",
+      "defaultValue": "hw"
+    },
+    "PrefijoConGuion": {
+      "type": "generated",
+      "generator": "join",
+      "replaces": "hw_",
+      "parameters": {
+        "symbols": [
+          {
+            "type": "ref",
+            "value": "Prefijo"
+          },
+          {
+            "type": "const",
+            "value": "_"
+          }
+        ]
+      }
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [
+            ".git/**",
+            ".vs/**",
+            "**/bin/**",
+            "**/obj/**",
+            "**/*.user",
+            "TestResults/**"
+          ]
+        }
+      ]
+    }
+  ]
+}

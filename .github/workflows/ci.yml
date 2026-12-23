@@ -1,0 +1,49 @@
+# Compila, corre los tests y guarda el paquete del plugin (.nupkg) como artefacto.
+# NO registra nada en Dataverse: eso se hace a mano con Plugin Registration Tool o "pac plugin push".
+# Para apagarlo: GitHub > Actions > CI > "..." > Disable workflow (o borrar este archivo).
+#
+# Corre en Windows porque los tests de .NET Framework necesitan Windows.
+# En repos privados, el minuto de Windows cuenta doble contra los 2.000 minutos gratis del mes.
+name: CI
+
+on:
+  push:
+    paths-ignore: ['**.md']
+  pull_request:
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Restaurar
+        run: dotnet restore
+
+      - name: Compilar
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Tests
+        run: dotnet test --no-build --configuration Release
+
+      - name: Guardar paquete del plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: paquete-plugin
+          path: src/**/bin/Release/*.nupkg
+          if-no-files-found: warn
+          retention-days: 14
