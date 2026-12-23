@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup Label="Plugin">
-    <PackageVersion Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.59" />
+    <PackageVersion Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.60" />
     <PackageVersion Include="Microsoft.PowerApps.MSBuild.Plugin" Version="2.16.1" />
     <PackageVersion Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" />
   </ItemGroup>
